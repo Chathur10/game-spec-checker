@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Game System Requirements Checker</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="header">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <span class="brand-name">GameSpec</span>
+      </div>
+      <span class="brand-tagline">Check minimum PC specs for popular games</span>
+    </header>
+
+    <main class="main">
+      <section class="panel panel-input">
+        <h1 class="title">System Requirements Checker</h1>
+        <p class="subtitle">
+          Select a game or type its name to quickly see minimum PC requirements.
+        </p>
+
+        <div class="input-group">
+          <label for="game-select">Popular games</label>
+          <select id="game-select">
+            <option value="">Choose a title…</option>
+            <!-- Options populated by JavaScript -->
+          </select>
+        </div>
+
+        <div class="divider"><span>or</span></div>
+
+        <div class="input-group">
+          <label for="game-input">Search by name</label>
+          <div class="input-row">
+            <input
+              id="game-input"
+              type="text"
+              placeholder="e.g. GTA V, Cyberpunk 2077, Valorant"
+              autocomplete="off"
+            />
+            <button id="search-btn">Check</button>
+          </div>
+        </div>
+
+        <!-- <p class="hint">
+          Tip: this is a static site (HTML · CSS · JS) — perfect to host on AWS S3.
+        </p> -->
+      </section>
+
+      <section class="panel panel-result">
+        <div id="status-bar" class="status-bar status-neutral">
+          <span id="status-text">Waiting for a game…</span>
+        </div>
+
+        <div id="result" class="result hidden">
+          <header class="result-header">
+            <div>
+              <h2 id="game-name" class="game-name">Game name</h2>
+              <p id="game-meta" class="game-meta">Genre · Year</p>
+            </div>
+            <span class="badge">Minimum specs</span>
+          </header>
+
+          <ul id="spec-list" class="spec-list">
+            <!-- Specs injected by JavaScript -->
+          </ul>
+
+          <p id="game-note" class="game-note">
+            Data source: curated from official / community specs (demo only).
+          </p>
+        </div>
+
+        <div id="empty" class="empty">
+          <p><strong>No game selected yet.</strong></p>
+          <p class="empty-sub">
+            Pick a game from the dropdown or type a name above to see its minimum PC requirements.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>GameSpec · Static demo for AWS S3 hosting</span>
+      <span class="footer-right">Built with care · Minimal & clean UI</span>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
